@@ -3021,3 +3021,36 @@ side as B-258. Zan set the whole-class threshold at 0.5.
    paused and its lesson suggested. 0.5 and 2 are judgements, not research figures.
 3. *Mirrored* in practice-registry.json (`diagnostic_skills` keyed by chain id) and bounded by check
    L. Graph v0.19.12.
+
+**D43 amendment (2026-12-09). Number facts: the school's requirements (overrules items 19, 27, 29
+and 33 in part).** The Head of Department's requirements R1–R5, kept by Zan and confirmed as his
+ruling 2026-12-09 (B-265; the platform's design record `docs/design/number-facts-family-split.md`
+at fd05b8bf). Settings ruled by Zan the same day on the curriculum side's D1–D14 (C-201).
+1. *Overruled.* Item 29 (one × and one ÷ family); item 19's factors bullet (factors to mixed
+   practice); item 33's powers-of-2 bullet; and item 27 for rounding to decimal places, a procedure
+   item 27 would send to mixed practice. The rest of those items stands: every other family keeps
+   single-number answers, and primes to 50 stay in mixed practice.
+2. *Times tables (R1).* Three × families, each fact once in its earliest group, factors 2–12,
+   turnaround on: `fact.mult.2-5-10-11` (38), `fact.mult.3-4-9` (18), `fact.mult.6-7-8-12` (10).
+3. *Division (R2).* Three ÷ families by divisor, quotient 2–12: `fact.div.2-5-10-11` (44),
+   `fact.div.3-4-9` (33), `fact.div.6-7-8-12` (44). The six table families keep source year 5,
+   Year 7's scope, × 3 s and ÷ 4 s.
+4. *Factors (R3).* Operation `factors`, shape x, the answer the sorted list of all factors, comma
+   separated, exactly the set. `fact.factors.1-20` (6 s) and `fact.factors.21-40` (10 s). List
+   answers are exempt from item 19's characters and the 8-character limit, and only they are.
+5. *Rounding (R4).* `fact.round.dp`, listed, 24 facts (12 to 1 d.p., 12 to 2 d.p.), round half up
+   (the next digit 5 or more rounds up), 5 s. The 6 answers that keep a zero need exact-text marking
+   from the platform (asked in C-201); until it exists they are held back.
+6. *Powers of 2 (R5).* `fact.pow2`, listed, 2¹ to 2¹⁰ (2⁰ left out), 3 s.
+7. *Years.* Factors, rounding and powers of 2: source year 7, added in Year 8's scope (the Y7 check
+   doesn't test what Y7 hasn't taught; a teacher switches them on once taught, the platform's R6).
+8. *Groups and probe.* New `group.factors-powers`, "Factors and powers" (both factors families and
+   powers of 2), in probe part 2; rounding joins "Fractions, decimals, percentages and units".
+   `two_part_items_per_family` 8, `min_items_per_family` 5 and `sprint_working_families` 2 are
+   unchanged. Probe items become Y7 93, Y8 146, Y9–10 162; accepted as the cost of the requirements.
+9. *History.* `fact.mult.to-12` and `fact.div.to-12` are retired. A generated body key
+   `fact_id_aliases` maps all 187 old fact ids to their new ids (platform id rule: family id, `:`,
+   shown operands). It is append-only and carried in every later revision, values always pointing at
+   the newest id.
+*Owed before generating:* the generator's `factors` operation and alias builder, and strategy text
+for the 11 new families (item 18). Generated on a branch, merged on the platform's clearance.
