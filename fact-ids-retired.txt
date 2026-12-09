@@ -2,3 +2,5 @@
 # Append-only. Never delete a line. An id listed here may never appear in the
 # graph's fact_scope again: to change what a fact means, retire its id here and
 # issue a new one. scripts/generate_fact_registry.py fails if a retired id reappears.
+fact.mult.to-12   # D43 amendment 2026-12-09: split into three × families (HoD R1); aliases in fact_id_aliases
+fact.div.to-12    # D43 amendment 2026-12-09: split into three ÷ families by divisor (HoD R2); aliases in fact_id_aliases
