@@ -3055,3 +3055,6 @@ at fd05b8bf). Settings ruled by Zan the same day on the curriculum side's D1–D
    the newest id.
 *Owed before generating:* the generator's `factors` operation and alias builder, and strategy text
 for the 11 new families (item 18). Generated on a branch, merged on the platform's clearance.
+*Two revisions* (Zan, 2026-12-09, on B-266's offer): the first carries the six table families, rounding,
+powers of 2, the alias map and the groups; the second adds the two factors families once the platform's
+list answer is live. Each is generated on a branch and merged on its own clearance letter.
