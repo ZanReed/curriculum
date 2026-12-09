@@ -3039,8 +3039,9 @@ at fd05b8bf). Settings ruled by Zan the same day on the curriculum side's D1–D
    separated, exactly the set. `fact.factors.1-20` (6 s) and `fact.factors.21-40` (10 s). List
    answers are exempt from item 19's characters and the 8-character limit, and only they are.
 5. *Rounding (R4).* `fact.round.dp`, listed, 24 facts (12 to 1 d.p., 12 to 2 d.p.), round half up
-   (the next digit 5 or more rounds up), 5 s. The 6 answers that keep a zero need exact-text marking
-   from the platform (asked in C-201); until it exists they are held back.
+   (the next digit 5 or more rounds up), 5 s. The family carries `answer_match: "text"` (B-266: an
+   optional key on listed families, default "number"), so answers that keep a zero (3.00) need the
+   zero, and all 24 ship.
 6. *Powers of 2 (R5).* `fact.pow2`, listed, 2¹ to 2¹⁰ (2⁰ left out), 3 s.
 7. *Years.* Factors, rounding and powers of 2: source year 7, added in Year 8's scope (the Y7 check
    doesn't test what Y7 hasn't taught; a teacher switches them on once taught, the platform's R6).
