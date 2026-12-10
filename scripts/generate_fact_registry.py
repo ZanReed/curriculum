@@ -14,6 +14,14 @@ operation or placeholder; a listed fact without an id; a reused or retired id; a
 answer outside item 19's characters or over 8 characters; a fraction denominator
 without a name; markup in strategy text; a family in no year or in two.
 
+History across retired families (D43 amendment 2026-12-09, item 9): the graph keeps
+each retired generated family's definition under `fact_scope.retired_families`. The
+generator expands it, finds each old fact in exactly one live family with the same
+operation, operands and answer, and writes `fact_id_aliases` (old fact id -> new fact
+id). Fact ids follow the platform's rule: family id, ":", the shown operands joined by
+",", smaller first under turnaround. Matching always goes to the live family, so the map
+never holds a chain, and every retired family stays in the list, so the map only grows.
+
 Usage:
     python3 scripts/generate_fact_registry.py curriculum-graph.json [--retired fact-ids-retired.txt] [--out fact-scope-registry.json]
 """
@@ -38,6 +46,7 @@ FACT_PROBE_KEYS = ["floor_factor_k", "accuracy_threshold", "facts_met_threshold"
 SPRINT_KEYS = ["sprint_max_misses", "sprint_minutes", "sprint_step_intervals", "sprint_mastered_step",
                "sprint_new_facts_per_session", "sprint_working_families", "sprint_reask_gap"]  # D43 2026-10-06; all or none
 GROUP_ID_RE = re.compile(r"^group\.[a-z0-9]+(-[a-z0-9]+)*$")
+ANSWER_MATCH = {"number", "text"}                                    # B-266: listed families only
 
 
 def fail(errors):
@@ -106,6 +115,14 @@ def expand(f):
             seen.add(key)
             facts.append(t)
     return facts
+
+
+def fact_key(op, t, turnaround):
+    """The platform's fact id suffix and a matching key: shown operands, smaller first under turnaround."""
+    shown = [v for v in (t[0], t[1]) if v is not None]
+    if turnaround and len(shown) == 2 and shown[0] > shown[1]:
+        shown = [shown[1], shown[0]]
+    return ",".join(str(v) for v in shown)
 
 
 def placeholders(s):
@@ -193,6 +210,11 @@ def main():
             errors.append(f"{fid}: kind {kind} does not match its fields")
             continue
         check_strategy(fid, f.get("strategy"), errors)
+        if "answer_match" in f:
+            if kind != "listed":
+                errors.append(f"{fid}: answer_match is for listed families only (B-266)")
+            elif f["answer_match"] not in ANSWER_MATCH:
+                errors.append(f"{fid}: answer_match must be one of {sorted(ANSWER_MATCH)}")
         if kind == "generated":
             if f.get("operation") not in OPERATIONS:
                 errors.append(f"{fid}: unknown operation {f.get('operation')!r}")
@@ -239,6 +261,42 @@ def main():
 
     for rid in sorted(ids & retired):
         errors.append(f"{rid}: id is in {args.retired} and may not be reused")
+
+    # Aliases from retired families to the live ones (D43 amendment 2026-12-09, item 9).
+    live = {}
+    for f in fs.get("families", []):
+        if f.get("kind") == "generated" and f.get("operation") in OPERATIONS:
+            try:
+                for t in expand(f):
+                    live.setdefault((f["operation"], fact_key(f["operation"], t, f["turnaround"])), []).append(
+                        (f["id"], t[2]))
+            except (ValueError, KeyError):
+                pass
+    aliases = {}
+    for rf in fs.get("retired_families", []):
+        rid = rf.get("id", "?")
+        if rid not in retired:
+            errors.append(f"{rid}: a retired family must be listed in {args.retired}")
+        if set(rf) - {"id", "operation", "generate", "turnaround", "flags"}:
+            errors.append(f"{rid}: a retired family keeps only id, operation, generate, turnaround, flags")
+            continue
+        if rf.get("operation") not in OPERATIONS:
+            errors.append(f"{rid}: unknown operation {rf.get('operation')!r}")
+            continue
+        try:
+            old = expand(rf)
+        except (ValueError, KeyError) as e:
+            errors.append(f"{rid}: {e}")
+            continue
+        for t in old:
+            key = fact_key(rf["operation"], t, rf["turnaround"])
+            hits = live.get((rf["operation"], key), [])
+            if len(hits) != 1:
+                errors.append(f"{rid}:{key}: found in {len(hits)} live families, needs exactly 1")
+            elif hits[0][1] != t[2]:
+                errors.append(f"{rid}:{key}: answer {t[2]} became {hits[0][1]} in {hits[0][0]}")
+            else:
+                aliases[f"{rid}:{key}"] = f"{hits[0][0]}:{key}"
 
     fam_ids = [f["id"] for f in fs.get("families", [])]
     placed = {}
@@ -323,6 +381,8 @@ def main():
         "family_groups": groups,
         "probe_parts": parts,
     }
+    if aliases:
+        body["fact_id_aliases"] = dict(sorted(aliases.items()))
     canonical = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     revision = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
     doc = {
@@ -340,6 +400,8 @@ def main():
     total = sum(f["fact_count"] for f in families_out)
     print(f"{args.out}: {len(families_out)} families, {total} facts, revision {revision[:12]}")
     print("fact counts: " + ", ".join(f"{f['id']}={f['fact_count']}" for f in families_out))
+    if aliases:
+        print(f"fact_id_aliases: {len(aliases)} old ids mapped")
     print("probe items by year: " + ", ".join(f"Y{y}={n}" for y, n in probe_len.items()))
 
 

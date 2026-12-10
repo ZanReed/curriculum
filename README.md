@@ -64,6 +64,9 @@ the hand-carried-copy failure with a new name. This repo carries
    one of the two `probe_parts`).
    To retire a fact or family id, append it to `fact-ids-retired.txt`; never edit
    a fact in place under the same id.
+   A retired generated family keeps its definition under `fact_scope.retired_families`;
+   the generator maps each of its facts to the one live family holding it and writes
+   `fact_id_aliases`, so students' history follows the new ids (D43 amendment 2026-12-09).
 7. **Glossary check** (D40) —
    `python3 scripts/check_glossary.py glossary.md --retired glossary-retired.txt --base <ref>`.
 8. **Capabilities** (B14, D27 amendment) —
