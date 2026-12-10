@@ -51,6 +51,7 @@ SPRINT_KEYS = ["sprint_max_misses", "sprint_minutes", "sprint_step_intervals", "
                "sprint_new_facts_per_session", "sprint_working_families", "sprint_reask_gap"]  # D43 2026-10-06; all or none
 GROUP_ID_RE = re.compile(r"^group\.[a-z0-9]+(-[a-z0-9]+)*$")
 ANSWER_MATCH = {"number", "text"}                                    # B-266: listed families only
+CEILING_MAX = 60       # F1–F3 (2026-12-10): optional family response_ceiling_s overrides the probe's value
 
 
 def fail(errors):
@@ -224,6 +225,12 @@ def main():
                 errors.append(f"{fid}: answer_match is for listed families only (B-266)")
             elif f["answer_match"] not in ANSWER_MATCH:
                 errors.append(f"{fid}: answer_match must be one of {sorted(ANSWER_MATCH)}")
+        if "response_ceiling_s" in f:                                  # F1–F3: per-family ceiling
+            c, crit = f["response_ceiling_s"], f.get("criterion_s")
+            if isinstance(c, bool) or not isinstance(c, (int, float)) or not 0 < c <= CEILING_MAX:
+                errors.append(f"{fid}: response_ceiling_s must be a number of seconds in (0, {CEILING_MAX}]")
+            elif isinstance(crit, (int, float)) and c <= crit:
+                errors.append(f"{fid}: response_ceiling_s {c} must exceed criterion_s {crit}, or there is no slow band")
         if kind == "generated":
             if f.get("operation") not in OPERATIONS:
                 errors.append(f"{fid}: unknown operation {f.get('operation')!r}")

@@ -3058,3 +3058,11 @@ for the 11 new families (item 18). Generated on a branch, merged on the platform
 *Two revisions* (Zan, 2026-12-09, on B-266's offer): the first carries the six table families, rounding,
 powers of 2, the alias map and the groups; the second adds the two factors families once the platform's
 list answer is live. Each is generated on a branch and merged on its own clearance letter. Revision 1 is graph v0.19.13; revision 2 is v0.19.14.
+*Factor ceilings* (Zan, 2026-12-10, F1–F3; the platform asked the same in B-267): the factor families get
+their own response ceiling, an optional family key `response_ceiling_s` that overrides the registry-wide
+15 s: `fact.factors.1-20` 20 s, `fact.factors.21-40` 30 s, net of typing as everywhere. Criteria stay
+6 s and 10 s, so each family keeps a wide slow band. Why: a factor list is a search over pairs (36 is
+five pairs), not one recall, and the 15 s value came from single-fact recall times (item 15); typing
+is already netted out, so the extra time is thinking time. Worst-case probe length grows about 3 minutes
+in part 2 from Year 8; accepted. The key is the platform's grammar, so it goes as an ask-back (C-206) and
+revision 2 is regenerated. The generator refuses a ceiling at or below the family's criterion, or above 60 s.
