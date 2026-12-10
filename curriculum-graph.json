@@ -1,6 +1,6 @@
 {
   "label": "Linear → Function → Transformation → Rate of Change → Derivative",
-  "version": "0.19.13",
+  "version": "0.19.14",
   "notes": "Vertical spine, ~Year 8 proportional reasoning through introductory calculus. Skills are the durable objects; activities are delivery chunks and may be re-authored without invalidating review pointers. Alignment values are ratified (D31, 2026-09-05) from the NZC Phase 3/4 pages and NZQA standards read 2026-09-02 — see docs/alignment-sources.md for the numbered statement each value rests on. They record a claim; they do not check one. ccss/teks stay empty until someone reads those documents.",
   "threads": [
     {
@@ -5682,6 +5682,104 @@
         }
       },
       {
+        "id": "fact.factors.1-20",
+        "kind": "generated",
+        "name": "Factors of 1 to 20",
+        "source_year": 7,
+        "operation": "factors",
+        "generate": {
+          "x": {
+            "min": 1,
+            "max": 20
+          }
+        },
+        "shown": {
+          "a": "x"
+        },
+        "answer": "all factors of x",
+        "turnaround": false,
+        "criterion_s": 6,
+        "response_ceiling_s": 20,
+        "weight": 1,
+        "display": "Factors of {a}: __",
+        "spoken": "the factors of {a}",
+        "strategy": {
+          "intro": "Find the factors in pairs.",
+          "lines": [
+            {
+              "label": "Start with 1",
+              "text": "1 and the number itself are always factors. 1 × 24 = 24, so 1 and 24."
+            },
+            {
+              "label": "Work up",
+              "text": "Try 2, 3, 4 and so on. 24 = 2 × 12 = 3 × 8 = 4 × 6."
+            },
+            {
+              "label": "When to stop",
+              "text": "Stop when the pairs meet. After 4 × 6, the next pair would be 6 × 4, which you already have."
+            },
+            {
+              "label": "Square numbers",
+              "text": "36 = 6 × 6. Write 6 once."
+            },
+            {
+              "label": "Primes",
+              "text": "A prime number has only two factors. The factors of 13 are 1 and 13."
+            }
+          ],
+          "example": "The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24. Type them with commas between: 1,2,3,4,6,8,12,24."
+        }
+      },
+      {
+        "id": "fact.factors.21-40",
+        "kind": "generated",
+        "name": "Factors of 21 to 40",
+        "source_year": 7,
+        "operation": "factors",
+        "generate": {
+          "x": {
+            "min": 21,
+            "max": 40
+          }
+        },
+        "shown": {
+          "a": "x"
+        },
+        "answer": "all factors of x",
+        "turnaround": false,
+        "criterion_s": 10,
+        "response_ceiling_s": 30,
+        "weight": 1,
+        "display": "Factors of {a}: __",
+        "spoken": "the factors of {a}",
+        "strategy": {
+          "intro": "Find the factors in pairs.",
+          "lines": [
+            {
+              "label": "Start with 1",
+              "text": "1 and the number itself are always factors. 1 × 24 = 24, so 1 and 24."
+            },
+            {
+              "label": "Work up",
+              "text": "Try 2, 3, 4 and so on. 24 = 2 × 12 = 3 × 8 = 4 × 6."
+            },
+            {
+              "label": "When to stop",
+              "text": "Stop when the pairs meet. After 4 × 6, the next pair would be 6 × 4, which you already have."
+            },
+            {
+              "label": "Square numbers",
+              "text": "36 = 6 × 6. Write 6 once."
+            },
+            {
+              "label": "Primes",
+              "text": "A prime number has only two factors. The factors of 13 are 1 and 13."
+            }
+          ],
+          "example": "The factors of 24 are 1, 2, 3, 4, 6, 8, 12 and 24. Type them with commas between: 1,2,3,4,6,8,12,24."
+        }
+      },
+      {
         "id": "fact.pow2",
         "kind": "listed",
         "name": "Powers of 2 to 2¹⁰",
@@ -5794,9 +5892,11 @@
           "fact.int.add",
           "fact.int.subtract",
           "fact.round.dp",
-          "fact.pow2"
+          "fact.pow2",
+          "fact.factors.1-20",
+          "fact.factors.21-40"
         ],
-        "description": "adds cube roots, adding and subtracting negatives, rounding to decimal places and powers of 2"
+        "description": "adds cube roots, adding and subtracting negatives, rounding to decimal places, factors and powers of 2"
       },
       "9": {
         "adds": [
@@ -5875,6 +5975,8 @@
         "id": "group.factors-powers",
         "label": "Factors and powers",
         "families": [
+          "fact.factors.1-20",
+          "fact.factors.21-40",
           "fact.pow2"
         ]
       }

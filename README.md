@@ -67,6 +67,8 @@ the hand-carried-copy failure with a new name. This repo carries
    A retired generated family keeps its definition under `fact_scope.retired_families`;
    the generator maps each of its facts to the one live family holding it and writes
    `fact_id_aliases`, so students' history follows the new ids (D43 amendment 2026-12-09).
+   A family may carry `response_ceiling_s` to override the probe's ceiling (the factor
+   families do); it must exceed the family's `criterion_s` and be at most 60 s.
 7. **Glossary check** (D40) —
    `python3 scripts/check_glossary.py glossary.md --retired glossary-retired.txt --base <ref>`.
 8. **Capabilities** (B14, D27 amendment) —

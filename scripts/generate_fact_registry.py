@@ -35,10 +35,14 @@ from fractions import Fraction
 KINDS = {"generated", "listed"}
 FLAGS = {"at_least_one_negative", "exclude_plain_whole"}           # D43 note 2026-10-02 (later)
 OPERATIONS = {"multiply", "divide", "square", "cube", "square_root", "cube_root",
-              "fraction_to_decimal", "fraction_to_percent", "add", "subtract"}
+              "fraction_to_decimal", "fraction_to_percent", "add", "subtract",
+              "factors"}                                             # factors: D43 amendment 2026-12-09 (R3)
 PLACEHOLDERS = {"{a}", "{b}", "{b-fraction-name}"}                   # items 26, 18 (CR-22)
 ANSWER_RE = re.compile(r"^-?\d+(\.\d+)?$")                           # item 19
 ANSWER_MAX = 8                                                       # platform runner limit (CR-16..21)
+LIST_OPERATIONS = {"factors"}                                        # answer is a set, written as a sorted list
+LIST_ANSWER_RE = re.compile(r"^\d+(,\d+)*$")                          # "1,2,3,4,6,12": no spaces, no signs
+LIST_ANSWER_MAX = 20                                                 # B-266: list answers up to 20 characters
 MARKUP_RE = re.compile(r"[*_#<>`]")                                  # strategy text is plain (B-23)
 FACT_PROBE_KEYS = ["floor_factor_k", "accuracy_threshold", "facts_met_threshold",
                    "response_ceiling_s", "min_items_per_family", "practice_window",
@@ -47,6 +51,7 @@ SPRINT_KEYS = ["sprint_max_misses", "sprint_minutes", "sprint_step_intervals", "
                "sprint_new_facts_per_session", "sprint_working_families", "sprint_reask_gap"]  # D43 2026-10-06; all or none
 GROUP_ID_RE = re.compile(r"^group\.[a-z0-9]+(-[a-z0-9]+)*$")
 ANSWER_MATCH = {"number", "text"}                                    # B-266: listed families only
+CEILING_MAX = 60       # F1–F3 (2026-12-10): optional family response_ceiling_s overrides the probe's value
 
 
 def fail(errors):
@@ -88,6 +93,11 @@ def expand(f):
             if op == "fraction_to_percent" and ans.denominator != 1:
                 raise ValueError(f"{x}/{y} is not a whole percentage")
             out.append((x, y, fmt(ans)))
+    elif op == "factors":
+        for x in rng(gen["x"]):
+            if x < 1:
+                raise ValueError(f"factors of {x}: x must be a whole number from 1")
+            out.append((x, None, ",".join(str(d) for d in range(1, x + 1) if x % d == 0)))
     elif op in ("square", "cube", "square_root", "cube_root"):
         for x in rng(gen["x"]):
             p = 2 if op in ("square", "square_root") else 3
@@ -215,6 +225,12 @@ def main():
                 errors.append(f"{fid}: answer_match is for listed families only (B-266)")
             elif f["answer_match"] not in ANSWER_MATCH:
                 errors.append(f"{fid}: answer_match must be one of {sorted(ANSWER_MATCH)}")
+        if "response_ceiling_s" in f:                                  # F1–F3: per-family ceiling
+            c, crit = f["response_ceiling_s"], f.get("criterion_s")
+            if isinstance(c, bool) or not isinstance(c, (int, float)) or not 0 < c <= CEILING_MAX:
+                errors.append(f"{fid}: response_ceiling_s must be a number of seconds in (0, {CEILING_MAX}]")
+            elif isinstance(crit, (int, float)) and c <= crit:
+                errors.append(f"{fid}: response_ceiling_s {c} must exceed criterion_s {crit}, or there is no slow band")
         if kind == "generated":
             if f.get("operation") not in OPERATIONS:
                 errors.append(f"{fid}: unknown operation {f.get('operation')!r}")
@@ -233,7 +249,14 @@ def main():
             except ValueError as e:
                 errors.append(f"{fid}: {e}")
                 continue
+            is_list = f["operation"] in LIST_OPERATIONS
+            if is_list and f.get("turnaround"):
+                errors.append(f"{fid}: a list family takes no turnaround")
             for a, b, ans in facts:
+                if is_list:
+                    if not LIST_ANSWER_RE.match(ans) or len(ans) > LIST_ANSWER_MAX:
+                        errors.append(f"{fid}: list answer {ans!r} is not a comma list within {LIST_ANSWER_MAX} characters")
+                    continue
                 if not ANSWER_RE.match(ans) or len(ans) > ANSWER_MAX:
                     errors.append(f"{fid}: answer {ans!r} breaks item 19 or the {ANSWER_MAX}-character limit")
                 if "{b-fraction-name}" in f["spoken"] and str(b) not in names:
