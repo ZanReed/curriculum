@@ -3066,3 +3066,21 @@ five pairs), not one recall, and the 15 s value came from single-fact recall tim
 is already netted out, so the extra time is thinking time. Worst-case probe length grows about 3 minutes
 in part 2 from Year 8; accepted. The key is the platform's grammar, so it goes as an ask-back (C-206) and
 revision 2 is regenerated. The generator refuses a ceiling at or below the family's criterion, or above 60 s.
+
+**Review note (2026-12-10). Small first reviews: the new-skills cap is lifted in a review (B-264, C-208).**
+Ruled by Zan 2026-12-10, on the platform's B-264. Their review planner capped never-practised skills
+(taught, never retrieved) at the daily `mixed_new_skills_per_session` (2), so a class with little daily
+practice got about 6 items of a 33-item review.
+1. *Lift in a review.* Never-practised taught skills fill like any other skill, at most
+   `review_max_items_per_skill` (2) each. The daily block keeps its cap of 2. Why: the activity taught the
+   skill (C-145), so the review item is its first delayed retrieval, the most valuable one. The daily cap
+   protects a 6-item block's spacing and drains a backlog at the teaching pace; a review has neither need.
+   No key: a review-only cap would only ever be "none".
+2. *Order.* Never-practised, then due, then pulled-forward, as built. A due skill left out of a short
+   period is still due tomorrow.
+3. *Scheduling.* A never-practised item is a first retrieval, not a pulled-forward one, so item 6 of the
+   review rules (R2) does not apply: right → step 1 from today; wrong → stays at step 0, with the usual
+   re-try (R1).
+4. *Floor.* `review_min_fill` counts never-practised taught skills in the pool.
+5. *Late starters.* Nothing extra: reviews clear the backlog, and the daily cap drains the rest.
+Platform migration only; no graph or registry change.
